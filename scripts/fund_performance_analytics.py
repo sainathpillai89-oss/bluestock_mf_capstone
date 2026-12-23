@@ -57,6 +57,8 @@ if index_col and val_col:
         nifty100_ret = bench_rets[n100_col].dropna()
     if n50_col:
         nifty50_ret = bench_rets[n50_col].dropna()
+    if len(nifty100_ret) == 0 and len(nifty50_ret) > 0:
+        nifty100_ret = nifty50_ret  # fallback: NIFTY50 is the only index in clean_benchmark_indices.csv
 
 def calc_cagr(series: pd.DataFrame, years: int) -> float:
     end_date = series["date"].max()
